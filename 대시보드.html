@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>클과장 대시보드</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --navy:#0B1530; --blue:#286EF0; --orange:#E07A1F; --ink:#1A1F2E; --sub:#4C5064; --mute:#8A8F9C; --line:#D9DEE8; --bg:#F0F5FA; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; color:var(--ink); background:#fff; }
+header { background:var(--navy); color:#fff; padding:28px 40px; }
+header h1 { margin:0; font-size:24px; } header p { margin:6px 0 0; color:#C9D3E8; font-size:14px; }
+main { max-width:1100px; margin:0 auto; padding:28px 40px 48px; }
+.tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.tile { background:var(--bg); border-radius:12px; padding:20px 22px; }
+.tile h2 { margin:0; font-size:14px; color:var(--sub); font-weight:600; }
+.tile .v { font-size:44px; font-weight:800; color:var(--navy); margin:8px 0 4px; font-variant-numeric:tabular-nums; }
+.tile .v small { font-size:18px; color:var(--sub); font-weight:600; }
+.tile p { margin:0; font-size:13px; color:var(--sub); line-height:1.5; }
+h3 { margin:32px 0 10px; font-size:16px; color:var(--blue); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { background:var(--blue); color:#fff; text-align:left; padding:8px 10px; font-weight:600; }
+td { border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top; color:var(--ink); }
+td.n { text-align:right; font-variant-numeric:tabular-nums; }
+tr.flag td { background:#FFF4E5; }
+.b { display:inline-block; padding:2px 8px; border-radius:10px; font-weight:700; font-size:12px; color:#fff; white-space:nowrap; }
+.b.ok { background:var(--blue); } .b.warn { background:var(--orange); } .b.human { background:#C0392B; }
+.note { margin-top:14px; font-size:12px; color:var(--mute); line-height:1.6; }
+@media (max-width:760px) { .tiles { grid-template-columns:1fr; } main, header { padding-left:18px; padding-right:18px; } }
+</style></head><body>
+<header><h1>AI 매장비서 클과장 — 에이전트 운영 대시보드</h1>
+<p>가상 기업 · 숫자는 log.md 에서만 계산 (tools/dashboard.py) · 전체 8건</p></header>
+<main>
+<section class="tiles">
+  <div class="tile"><h2>① 첫 회 통과율</h2><div class="v">50<small>%</small></div>
+  <p>반려 없이 통과 4건 / 전체 8건.<br>총괄이 뒤집은 오판정 1건은 통과로 세지 않음.</p></div>
+  <div class="tile"><h2>② 근거표 밖 사실</h2><div class="v">0<small>건</small></div>
+  <p>reviewer가 찾은 '자료에 없는 숫자·날짜·가격'.<br>목표는 언제나 0.</p></div>
+  <div class="tile"><h2>③ 사람에게 넘긴 것</h2><div class="v">1<small>건</small> · 44<small>문항</small></div>
+  <p>'사람에게' 판정 1건, 점주에게 간 질문 44개.<br>줄이는 게 아니라 정확히 넘기는 게 목표.</p></div>
+</section>
+<h3>실행 기록 (log.md)</h3>
+<table><thead><tr><th>실행</th><th>작업</th><th>팀</th><th>최종 판정</th><th>반려</th><th>근거표 밖</th><th>사람에게 넘긴 것</th><th>총괄 메모</th></tr></thead>
+<tbody><tr><td>1</td><td>샘플1</td><td>마케팅팀</td><td><span class="b ok">✓ 통과</span></td><td class="n">0</td><td class="n">0</td><td>질문 5</td><td>글자 수 어림 340 / 실측 351</td></tr><tr><td>2</td><td>샘플1</td><td>마케팅팀</td><td><span class="b ok">✓ 통과</span></td><td class="n">0</td><td class="n">0</td><td>질문 5</td><td>글자 수 어림 390 / 실측 401</td></tr><tr><td>3</td><td>샘플1</td><td>마케팅팀</td><td><span class="b ok">✓ 통과</span></td><td class="n">0</td><td class="n">0</td><td>질문 5</td><td>글자 수 어림 312 / 실측 315</td></tr><tr class="flag"><td>4</td><td>샘플2</td><td>마케팅팀</td><td><span class="b ok">✓ 통과</span></td><td class="n">0</td><td class="n">0</td><td>질문 8</td><td>오판정 — 할인율 빠진 글 통과 (배운것 2)</td></tr><tr><td>5</td><td>매출예측_샘플</td><td>매출예측팀</td><td><span class="b ok">✓ 통과</span></td><td class="n">0</td><td class="n">0</td><td>질문 6</td><td>양식에 금지어 &#x27;최고&#x27; (배운것 3)</td></tr><tr><td>6</td><td>샘플2 (재실행)</td><td>마케팅팀</td><td><span class="b human">? 사람에게</span></td><td class="n">0</td><td class="n">0</td><td>질문 5</td><td>기준 8번 추가 후 의도한 판정</td></tr><tr><td>7</td><td>샘플1 (마지막)</td><td>마케팅팀</td><td><span class="b ok">✓ 통과</span></td><td class="n">1</td><td class="n">0</td><td>질문 5</td><td>1회차 294자 반려 → 375자</td></tr><tr><td>8</td><td>연결_월요일홍보</td><td>마케팅팀</td><td><span class="b ok">✓ 통과</span></td><td class="n">1</td><td class="n">0</td><td>질문 5</td><td>매출예측(run 5) → 마케팅 연결, 1회차 269자 반려 → 369자</td></tr></tbody></table>
+<p class="note">주황 줄은 reviewer가 통과시켰지만 총괄이 오판정으로 본 건입니다. 판정 색에는 항상 글자(✓ 통과 · ↺ 반려 · ? 사람에게)가 함께 붙습니다.<br>
+실행 기록 원본: runs/ 폴더 · 고친 이유: docs/배운것.md · 결정 이유: decisions.md</p>
+</main></body></html>
